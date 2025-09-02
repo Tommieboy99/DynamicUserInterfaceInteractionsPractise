@@ -4,10 +4,173 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   height: 100%;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   background-color: #f5f5f5;
   color: #333;
   line-height: 1.6;
+}
+
+nav {
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5);
+}
+
+.leftSection {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.navBtn {
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  background: none;
+}
+
+.rightSection {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.loginBtn,
+.signUpBtn {
+  background: none;
+  padding: 0.3rem 1rem;
+  cursor: pointer;
+  border: 0.1px solid black;
+  border-radius: 8px;
+}
+
+.loginBtn:hover,
+.signUpBtn:hover {
+  background-color: #e0e0e0;
+}
+
+.menu {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.2);
+
+  /* Start hidden but keep it in DOM for transition */
+  opacity: 0;
+  pointer-events: none; /* prevent clicks when hidden */
+  transition: opacity 0.3s ease;
+}
+
+.menu.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menuContents {
+  width: 300px;
+  height: 100%;
+  padding: 10px 20px;
+  background: lightgrey;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-bottom-right-radius: 2rem;
+  border-top-right-radius: 2rem;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.menuContents.active {
+  transform: translateX(0);
+}
+
+.menuHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menuCloseBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  max-width: 30px;
+  max-height: 30px;
+}
+
+.navList {
+  list-style-type: none;
+}
+
+.imageCarrouselBtn {
+  background: none;
+  border: none;
+  padding: 10px 0px;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.imageCarrouselBtn:hover {
+  background-color: gainsboro;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.imageCarrousel {
+  height: 250px;
+  width: 500px;
+  border: 1px solid black;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+}
+
+.carouselSlide {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.carouselDots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.carouselDots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid black;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carouselDots .dot.active {
+  background: black;
+}
+
+.hidden {
+  display: none;
 }
